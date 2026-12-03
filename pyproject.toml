@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "penguin-browser"
+version = "0.1.0"
+description = "A minimal browser with a cute penguin mascot, built on QtWebEngine (Chromium)."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "PySide6>=6.6",
+    "PySide6-Addons>=6.6",
+    "pyside6-webengine>=6.6",
+]
+
+[project.scripts]
+penguin-browser = "penguin_browser.app:main"
+
+[tool.setuptools.packages.find]
+include = ["penguin_browser*"]

@@ -66,6 +66,37 @@ you may need system libs:
 
 Settings live in `~/.config/penguin-browser/` (`bookmarks.json`, `history.json`).
 
+## Download / build the app (exe)
+
+Every push to `main` runs [`.github/workflows/build.yml`](.github/workflows/build.yml),
+which tests the code and builds a single-file executable on three platforms with
+PyInstaller (the exe icon is `assets/penguin.ico`):
+
+| OS | Artifact (Actions → build → artifacts) |
+|---|---|
+| Windows | `penguin-browser-windows-x64.exe` — just double-click |
+| Linux | `penguin-browser-linux-x64` — `chmod +x` then run |
+| macOS | `penguin-browser-macos` — `chmod +x` then run |
+
+Get them from the repo's **Actions** tab (any `build` run) — or, once a `v*` tag is
+pushed (e.g. `git tag v0.1.0 && git push --tags`), the artifacts are attached to a
+GitHub **Release** automatically.
+
+Build locally instead:
+
+```bash
+pip install -r requirements.txt pyinstaller
+pyinstaller penguin-browser.spec --noconfirm
+./dist/penguin-browser        # dist\penguin-browser.exe on Windows
+```
+
+Or install as a `penguin-browser` command from the repo root:
+
+```bash
+pip install .
+penguin-browser
+```
+
 ## Tests
 
 42 tests: pure unit tests (URL normalization, bookmarks/history stores, scheme pages,
